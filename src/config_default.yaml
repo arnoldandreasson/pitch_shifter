@@ -1,0 +1,12 @@
+# Configuration file in YAML.
+---
+directories:
+  source_dir: ../sound_source
+  target_dir: ../sound_target
+
+pitch:
+  pitch_factor: 10
+  volume_percent: 60
+  steps_per_sec: 2000
+  overlap_factor: 1.5
+

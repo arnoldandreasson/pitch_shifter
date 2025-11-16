@@ -1,0 +1,16 @@
+
+--prefer-binary
+
+# Audio.
+sounddevice
+soundfile
+# Calculations.
+numpy
+scipy
+# Config.
+pyyaml
+# VS Code.
+pylint
+black
+# Executables.
+pyinstaller
