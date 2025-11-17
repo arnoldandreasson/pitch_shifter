@@ -27,6 +27,7 @@ class PitchManager:
         self.source_file_list = []
         self.target_file_dict = {}
         self.source_dir = "."
+        self.target_dir = "."
 
     def configure(self):
         """ """
@@ -34,7 +35,7 @@ class PitchManager:
         self.pitch_factor = int(cnf.get("pitch.pitch_factor", 10))
         self.volume_percent = int(cnf.get("pitch.volume_percent", 50))
         self.steps_per_sec = int(cnf.get("pitch.steps_per_sec", 2000))
-        self.overlap_factor = int(cnf.get("pitch.overlap_factor", 1.5))
+        self.overlap_factor = float(cnf.get("pitch.overlap_factor", 1.5))
 
     def create_source_file_list(self, source_dir="."):
         """ """
@@ -47,11 +48,15 @@ class PitchManager:
         for wav_file in wav_files:
             if wav_file:
                 self.source_file_list.append(str(wav_file))
-        print("DEBUG: source length:", len(self.source_file_list))
+        self.logger.info("Sound source dir: " + str(source_path.resolve()))
+        self.logger.info(
+            "Number of sound files found: " + str(len(self.source_file_list))
+        )
         self.source_file_list.sort()
 
     def create_target_file_list(self, target_dir=".", postfix="_PS10x"):
         """ """
+        self.target_dir = target_dir
         self.target_file_dict = {}
         for source_file in self.source_file_list:
             # Directories.
@@ -100,18 +105,23 @@ class PitchManager:
             # Convert sound.
             data_out = core.sound_pitch_shifting.calc_pitch_shifting(data)
 
-            print("Data length: " + str(len(data)))
-            print("Data-out length: " + str(len(data)))
-            print("Data max: " + str(abs(data).max()))
-            print("Data mean: " + str(abs(data).mean()))
-            print("Data-out max: " + str(abs(data_out).max()))
-            print("Data-out mean: " + str(abs(data_out).mean()))
+            debug_info = ""
+            debug_info += "Data length: " + str(len(data))
+            debug_info += " Data-out length: " + str(len(data_out))
+            debug_info += " Data max: " + str(abs(data).max())
+            debug_info += " Data mean: " + str(abs(data).mean())
+            debug_info += " Data-out max: " + str(abs(data_out).max())
+            debug_info += " Data-out mean: " + str(abs(data_out).mean())
+            self.logger.debug(debug_info)
 
             # Write sound to file.
             fs_out = int(fs / self.pitch_factor)
             data = soundfile.write(target_file, data=data_out, samplerate=fs_out)
 
             counter += 1
-            print("File processed (", str(counter), ")")
-            print("Source: ", str(source_file))
-            print("Target: ", str(target_file))
+            debug_info += "File processed (" + str(counter) + ")"
+            debug_info += ": " + str(target_file)
+            self.logger.debug(debug_info)
+
+        self.logger.info("Target directory: " + self.target_dir)
+        self.logger.info("Number of files processed: " + str(counter))

@@ -15,9 +15,6 @@ __version__ = "2025.0.0"
 # These are needed when creating executable files for macOS and Windows.
 workdir_path = pathlib.Path(__file__).parent.parent.resolve()
 executable_path = pathlib.Path(os.path.dirname(sys.argv[0]))
-print()
-print("DEBUG: Working directory path: ", str(workdir_path))
-print("DEBUG: Executable path: ", str(executable_path))
 
 logger_name = "PitchLogger"
 logging_dir = pathlib.Path(executable_path.parent, "pitch_logging")
@@ -27,7 +24,7 @@ config_dir = pathlib.Path(executable_path.parent, "pitch_settings")
 config_file = "config.yaml"
 config_default_file = pathlib.Path(workdir_path, "config_default.yaml")
 
-# Instances of objects.
+# Create "static" objects.
 
 # Configuration.
 config = Configuration(logger_name=logger_name)
@@ -46,10 +43,13 @@ logger.setup_rotating_log(
 )
 logger_name = logger.get_logger_name()
 logger = logging.getLogger(logger_name)
-logger.info("\n\n")
+logger.info("")
 logger.info("Welcome to Pitch shifter")
 logger.info("Version: " + __version__)
-logger.info("========= ^ö^ ==========\n")
+logger.info("========= ^ö^ ==========")
+logger.info("")
+logger.debug("Working directory path: " + str(workdir_path))
+logger.debug("Executable path: " + str(executable_path))
 
 # Basics.
 pitch_manager = PitchManager(config, logger)

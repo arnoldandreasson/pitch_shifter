@@ -32,10 +32,10 @@ class SoundPitchShifting(object):
     def setup(
         self,
         sampling_freq_in,
-        pitch_factor = 10,
-        volume_percent = 50,
-        steps_per_sec = 2000,
-        overlap_factor = 1.5,
+        pitch_factor=10,
+        volume_percent=50,
+        steps_per_sec=2000,
+        overlap_factor=1.5,
     ):
         """ """
         self.sampling_freq_in = int(sampling_freq_in)
@@ -52,9 +52,7 @@ class SoundPitchShifting(object):
         try:
             # Calculated parameters.
             self.hop_out_length = int(
-                self.sampling_freq_in
-                / self.steps_per_sec
-                / self.pitch_div_factor
+                self.sampling_freq_in / self.steps_per_sec / self.pitch_div_factor
             )
             self.hop_in_length = int(self.hop_out_length * self.pitch_div_factor)
             # Buffers.
@@ -64,14 +62,16 @@ class SoundPitchShifting(object):
             self.window_function = numpy.kaiser(self.window_size, beta=kaiser_beta)
 
             # For debug.
-            self.logger.debug("Pitch - freq_in: " + str(self.sampling_freq_in))
-            self.logger.debug("Pitch - freq_out: " + str(self.sampling_freq_out))
-            self.logger.debug("Pitch - volume: " + str(self.volume))
-            self.logger.debug("Pitch - pitch_factor: " + str(self.pitch_div_factor))
-            self.logger.debug("Pitch - hop_out_length: " + str(self.hop_out_length))
-            self.logger.debug("Pitch - hop_in_length: " + str(self.hop_in_length))
-            self.logger.debug("Pitch - kaiser_beta: " + str(kaiser_beta))
-            self.logger.debug("Pitch - window_size: " + str(self.window_size))
+            debug_info = "Pitch:"
+            debug_info += " freq_in: " + str(self.sampling_freq_in)
+            debug_info += " freq_out: " + str(self.sampling_freq_out)
+            debug_info += " volume: " + str(self.volume)
+            debug_info += " pitch_factor: " + str(self.pitch_div_factor)
+            debug_info += " hop_out_length: " + str(self.hop_out_length)
+            debug_info += " hop_in_length: " + str(self.hop_in_length)
+            debug_info += " kaiser_beta: " + str(kaiser_beta)
+            debug_info += " window_size: " + str(self.window_size)
+            self.logger.debug(debug_info)
 
         except Exception as e:
             self.logger.error("Pitch - calc_params: " + str(e))
