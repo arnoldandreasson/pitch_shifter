@@ -14,8 +14,8 @@ def main():
     try:
         # Read config for source and target directories.
         cnf = core.config
-        source_dir = cnf.get("directories.source_dir", "../test_source")
-        target_dir = cnf.get("directories.target_dir", "../test_target")
+        source_dir = cnf.get("directories.source_dir", "./test_source")
+        target_dir = cnf.get("directories.target_dir", "./test_target")
         if (len(source_dir) > 0) and (source_dir[0] == "."):
             source_dir_path = pathlib.Path(core.executable_path, source_dir)
         else:

@@ -17,10 +17,12 @@ workdir_path = pathlib.Path(__file__).parent.parent.resolve()
 executable_path = pathlib.Path(os.path.dirname(sys.argv[0]))
 
 logger_name = "PitchLogger"
-logging_dir = pathlib.Path(executable_path.parent, "pitch_logging")
+# logging_dir = pathlib.Path(executable_path.parent, "pitch_logging")
+logging_dir = pathlib.Path(executable_path, "pitch_logging")
 log_file_name = "pitch_info_log.txt"
 debug_log_file_name = "pitch_debug_log.txt"
-config_dir = pathlib.Path(executable_path.parent, "pitch_settings")
+# config_dir = pathlib.Path(executable_path.parent, "pitch_settings")
+config_dir = pathlib.Path(executable_path, "pitch_settings")
 config_file = "config.yaml"
 config_default_file = pathlib.Path(workdir_path, "config_default.yaml")
 

@@ -1,8 +1,8 @@
 # Configuration file in YAML.
 ---
 directories:
-  source_dir: ../sound_source
-  target_dir: ../sound_target
+  source_dir: ./sound_source
+  target_dir: ./sound_target
 
 pitch:
   pitch_factor: 10

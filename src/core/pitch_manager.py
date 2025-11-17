@@ -42,6 +42,11 @@ class PitchManager:
         self.source_dir = source_dir
         self.source_file_list = []
         source_path = pathlib.Path(self.source_dir)
+        # Create empty source dir if not exists.
+        if not source_path.exists():
+            source_path.mkdir(parents=True)
+            return self.source_file_list
+        #
         wav_files = list(source_path.glob("**/*.wav"))
         wav_files.append(list(source_path.glob("**/*.Wav")))
         wav_files.append(list(source_path.glob("**/*.WAV")))
