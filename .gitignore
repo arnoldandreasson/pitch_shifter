@@ -6,3 +6,6 @@ __pycache__
 # PyInstaller.
 build
 dist
+# App.
+pitch_logging/**
+pitch_settings/**
