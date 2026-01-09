@@ -1,3 +1,7 @@
-# pitch_shifter
+# wurb_post_processing
 
-Tool used to make ultrasound audible without affecting the time scale.
+To be used for sound related post processing.
+
+Content:
+
+- Tool used to make ultrasound audible without affecting the time scale.
